@@ -1,0 +1,1282 @@
+{
+ "model_name": "SVR",
+ "rows": 15000,
+ "clip_limits": {
+  "Age": [
+   -14.0,
+   98.0
+  ],
+  "Height": [
+   132.5,
+   216.5
+  ],
+  "Weight": [
+   27.0,
+   123.0
+  ],
+  "Duration": [
+   -14.5,
+   45.5
+  ],
+  "Heart_Rate": [
+   65.5,
+   125.5
+  ],
+  "Body_Temp": [
+   38.1,
+   42.1
+  ]
+ },
+ "seen_range": {
+  "Age": [
+   20.0,
+   79.0
+  ],
+  "Height": [
+   123.0,
+   222.0
+  ],
+  "Weight": [
+   36.0,
+   132.0
+  ],
+  "Duration": [
+   1.0,
+   30.0
+  ],
+  "Heart_Rate": [
+   67.0,
+   128.0
+  ],
+  "Body_Temp": [
+   37.1,
+   41.5
+  ]
+ },
+ "usual_for_duration": {
+  "1": {
+   "Heart_Rate": [
+    67.0,
+    91.0
+   ],
+   "Body_Temp": [
+    37.1,
+    38.5
+   ]
+  },
+  "2": {
+   "Heart_Rate": [
+    68.0,
+    96.0
+   ],
+   "Body_Temp": [
+    37.2,
+    39.0
+   ]
+  },
+  "3": {
+   "Heart_Rate": [
+    67.0,
+    98.0
+   ],
+   "Body_Temp": [
+    37.9,
+    39.2
+   ]
+  },
+  "4": {
+   "Heart_Rate": [
+    69.0,
+    98.0
+   ],
+   "Body_Temp": [
+    38.3,
+    39.7
+   ]
+  },
+  "5": {
+   "Heart_Rate": [
+    71.0,
+    102.0
+   ],
+   "Body_Temp": [
+    38.4,
+    39.7
+   ]
+  },
+  "6": {
+   "Heart_Rate": [
+    73.0,
+    101.0
+   ],
+   "Body_Temp": [
+    38.7,
+    39.9
+   ]
+  },
+  "7": {
+   "Heart_Rate": [
+    71.0,
+    100.0
+   ],
+   "Body_Temp": [
+    38.8,
+    39.9
+   ]
+  },
+  "8": {
+   "Heart_Rate": [
+    73.0,
+    103.0
+   ],
+   "Body_Temp": [
+    39.0,
+    40.2
+   ]
+  },
+  "9": {
+   "Heart_Rate": [
+    74.0,
+    103.0
+   ],
+   "Body_Temp": [
+    39.1,
+    40.3
+   ]
+  },
+  "10": {
+   "Heart_Rate": [
+    78.0,
+    106.0
+   ],
+   "Body_Temp": [
+    39.2,
+    40.4
+   ]
+  },
+  "11": {
+   "Heart_Rate": [
+    77.0,
+    105.0
+   ],
+   "Body_Temp": [
+    39.3,
+    40.5
+   ]
+  },
+  "12": {
+   "Heart_Rate": [
+    77.0,
+    104.0
+   ],
+   "Body_Temp": [
+    39.3,
+    40.5
+   ]
+  },
+  "13": {
+   "Heart_Rate": [
+    77.0,
+    106.0
+   ],
+   "Body_Temp": [
+    39.5,
+    40.6
+   ]
+  },
+  "14": {
+   "Heart_Rate": [
+    81.0,
+    109.0
+   ],
+   "Body_Temp": [
+    39.6,
+    40.7
+   ]
+  },
+  "15": {
+   "Heart_Rate": [
+    80.0,
+    109.0
+   ],
+   "Body_Temp": [
+    39.6,
+    40.7
+   ]
+  },
+  "16": {
+   "Heart_Rate": [
+    80.0,
+    111.0
+   ],
+   "Body_Temp": [
+    39.7,
+    40.9
+   ]
+  },
+  "17": {
+   "Heart_Rate": [
+    80.0,
+    110.0
+   ],
+   "Body_Temp": [
+    39.7,
+    41.0
+   ]
+  },
+  "18": {
+   "Heart_Rate": [
+    82.0,
+    114.0
+   ],
+   "Body_Temp": [
+    39.8,
+    41.0
+   ]
+  },
+  "19": {
+   "Heart_Rate": [
+    81.0,
+    118.0
+   ],
+   "Body_Temp": [
+    39.8,
+    41.0
+   ]
+  },
+  "20": {
+   "Heart_Rate": [
+    86.0,
+    114.0
+   ],
+   "Body_Temp": [
+    39.7,
+    41.0
+   ]
+  },
+  "21": {
+   "Heart_Rate": [
+    87.0,
+    115.0
+   ],
+   "Body_Temp": [
+    39.9,
+    41.1
+   ]
+  },
+  "22": {
+   "Heart_Rate": [
+    86.0,
+    120.0
+   ],
+   "Body_Temp": [
+    40.0,
+    41.2
+   ]
+  },
+  "23": {
+   "Heart_Rate": [
+    87.0,
+    115.0
+   ],
+   "Body_Temp": [
+    39.9,
+    41.3
+   ]
+  },
+  "24": {
+   "Heart_Rate": [
+    88.0,
+    117.0
+   ],
+   "Body_Temp": [
+    40.0,
+    41.3
+   ]
+  },
+  "25": {
+   "Heart_Rate": [
+    88.0,
+    121.0
+   ],
+   "Body_Temp": [
+    40.1,
+    41.4
+   ]
+  },
+  "26": {
+   "Heart_Rate": [
+    89.0,
+    121.0
+   ],
+   "Body_Temp": [
+    40.0,
+    41.4
+   ]
+  },
+  "27": {
+   "Heart_Rate": [
+    90.0,
+    125.0
+   ],
+   "Body_Temp": [
+    40.2,
+    41.3
+   ]
+  },
+  "28": {
+   "Heart_Rate": [
+    96.0,
+    123.0
+   ],
+   "Body_Temp": [
+    40.3,
+    41.4
+   ]
+  },
+  "29": {
+   "Heart_Rate": [
+    92.0,
+    121.0
+   ],
+   "Body_Temp": [
+    40.2,
+    41.5
+   ]
+  },
+  "30": {
+   "Heart_Rate": [
+    97.0,
+    128.0
+   ],
+   "Body_Temp": [
+    40.4,
+    41.5
+   ]
+  }
+ },
+ "scores": {
+  "MAE": 0.3023135043853977,
+  "RMSE": 0.4111390557470705,
+  "R2": 0.9999581159422855
+ },
+ "calorie_counts": [
+  0,
+  12,
+  46,
+  92,
+  120,
+  82,
+  103,
+  161,
+  134,
+  131,
+  119,
+  137,
+  137,
+  142,
+  119,
+  111,
+  104,
+  136,
+  103,
+  106,
+  135,
+  116,
+  118,
+  113,
+  107,
+  104,
+  116,
+  95,
+  121,
+  105,
+  105,
+  100,
+  91,
+  79,
+  107,
+  91,
+  95,
+  94,
+  94,
+  81,
+  82,
+  89,
+  120,
+  95,
+  110,
+  82,
+  70,
+  94,
+  98,
+  90,
+  72,
+  84,
+  91,
+  90,
+  100,
+  91,
+  79,
+  94,
+  78,
+  77,
+  108,
+  78,
+  97,
+  79,
+  77,
+  90,
+  81,
+  82,
+  81,
+  79,
+  85,
+  76,
+  81,
+  72,
+  81,
+  69,
+  74,
+  61,
+  70,
+  66,
+  71,
+  77,
+  69,
+  63,
+  71,
+  63,
+  64,
+  68,
+  73,
+  62,
+  74,
+  86,
+  69,
+  58,
+  66,
+  70,
+  66,
+  52,
+  67,
+  68,
+  61,
+  65,
+  62,
+  70,
+  83,
+  73,
+  73,
+  56,
+  71,
+  65,
+  80,
+  72,
+  67,
+  71,
+  59,
+  59,
+  62,
+  64,
+  52,
+  50,
+  72,
+  69,
+  43,
+  55,
+  60,
+  56,
+  54,
+  52,
+  47,
+  61,
+  53,
+  69,
+  53,
+  62,
+  62,
+  56,
+  47,
+  65,
+  58,
+  48,
+  62,
+  65,
+  65,
+  58,
+  55,
+  50,
+  56,
+  68,
+  50,
+  50,
+  60,
+  56,
+  59,
+  51,
+  42,
+  59,
+  72,
+  53,
+  59,
+  50,
+  48,
+  58,
+  53,
+  39,
+  51,
+  65,
+  58,
+  50,
+  46,
+  42,
+  50,
+  50,
+  39,
+  40,
+  49,
+  48,
+  39,
+  47,
+  46,
+  44,
+  47,
+  56,
+  38,
+  43,
+  47,
+  41,
+  42,
+  34,
+  35,
+  36,
+  41,
+  30,
+  44,
+  41,
+  30,
+  31,
+  36,
+  37,
+  35,
+  23,
+  38,
+  28,
+  24,
+  29,
+  20,
+  25,
+  29,
+  27,
+  13,
+  16,
+  30,
+  23,
+  24,
+  16,
+  18,
+  19,
+  22,
+  16,
+  16,
+  15,
+  17,
+  15,
+  6,
+  23,
+  6,
+  8,
+  10,
+  11,
+  8,
+  10,
+  15,
+  11,
+  8,
+  9,
+  7,
+  6,
+  9,
+  3,
+  13,
+  9,
+  8,
+  11,
+  7,
+  7,
+  2,
+  4,
+  4,
+  6,
+  3,
+  4,
+  5,
+  3,
+  6,
+  1,
+  2,
+  2,
+  3,
+  4,
+  1,
+  7,
+  3,
+  5,
+  0,
+  0,
+  7,
+  4,
+  4,
+  0,
+  2,
+  1,
+  1,
+  2,
+  1,
+  1,
+  0,
+  0,
+  2,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1
+ ],
+ "examples": [
+  {
+   "Gender": "male",
+   "Age": 61,
+   "Height": 182.0,
+   "Weight": 93.0,
+   "Duration": 14.0,
+   "Heart_Rate": 82.0,
+   "Body_Temp": 40.2,
+   "Calories": 58.0
+  },
+  {
+   "Gender": "female",
+   "Age": 20,
+   "Height": 177.0,
+   "Weight": 69.0,
+   "Duration": 5.0,
+   "Heart_Rate": 88.0,
+   "Body_Temp": 38.8,
+   "Calories": 20.0
+  },
+  {
+   "Gender": "male",
+   "Age": 49,
+   "Height": 192.0,
+   "Weight": 93.0,
+   "Duration": 27.0,
+   "Heart_Rate": 100.0,
+   "Body_Temp": 40.7,
+   "Calories": 170.0
+  },
+  {
+   "Gender": "female",
+   "Age": 42,
+   "Height": 172.0,
+   "Weight": 69.0,
+   "Duration": 30.0,
+   "Heart_Rate": 108.0,
+   "Body_Temp": 41.0,
+   "Calories": 194.0
+  },
+  {
+   "Gender": "female",
+   "Age": 21,
+   "Height": 168.0,
+   "Weight": 63.0,
+   "Duration": 8.0,
+   "Heart_Rate": 80.0,
+   "Body_Temp": 39.6,
+   "Calories": 25.0
+  },
+  {
+   "Gender": "female",
+   "Age": 32,
+   "Height": 197.0,
+   "Weight": 90.0,
+   "Duration": 22.0,
+   "Heart_Rate": 105.0,
+   "Body_Temp": 40.7,
+   "Calories": 125.0
+  },
+  {
+   "Gender": "female",
+   "Age": 52,
+   "Height": 165.0,
+   "Weight": 65.0,
+   "Duration": 19.0,
+   "Heart_Rate": 105.0,
+   "Body_Temp": 40.4,
+   "Calories": 121.0
+  },
+  {
+   "Gender": "female",
+   "Age": 24,
+   "Height": 172.0,
+   "Weight": 64.0,
+   "Duration": 30.0,
+   "Heart_Rate": 104.0,
+   "Body_Temp": 40.7,
+   "Calories": 174.0
+  },
+  {
+   "Gender": "female",
+   "Age": 23,
+   "Height": 160.0,
+   "Weight": 66.0,
+   "Duration": 13.0,
+   "Heart_Rate": 95.0,
+   "Body_Temp": 40.1,
+   "Calories": 62.0
+  },
+  {
+   "Gender": "male",
+   "Age": 22,
+   "Height": 194.0,
+   "Weight": 96.0,
+   "Duration": 20.0,
+   "Heart_Rate": 97.0,
+   "Body_Temp": 40.3,
+   "Calories": 92.0
+  },
+  {
+   "Gender": "female",
+   "Age": 29,
+   "Height": 152.0,
+   "Weight": 53.0,
+   "Duration": 7.0,
+   "Heart_Rate": 87.0,
+   "Body_Temp": 38.9,
+   "Calories": 29.0
+  },
+  {
+   "Gender": "female",
+   "Age": 60,
+   "Height": 164.0,
+   "Weight": 61.0,
+   "Duration": 2.0,
+   "Heart_Rate": 83.0,
+   "Body_Temp": 38.1,
+   "Calories": 8.0
+  },
+  {
+   "Gender": "female",
+   "Age": 46,
+   "Height": 167.0,
+   "Weight": 62.0,
+   "Duration": 28.0,
+   "Heart_Rate": 102.0,
+   "Body_Temp": 40.5,
+   "Calories": 168.0
+  },
+  {
+   "Gender": "male",
+   "Age": 69,
+   "Height": 188.0,
+   "Weight": 91.0,
+   "Duration": 25.0,
+   "Heart_Rate": 105.0,
+   "Body_Temp": 40.6,
+   "Calories": 199.0
+  },
+  {
+   "Gender": "female",
+   "Age": 49,
+   "Height": 157.0,
+   "Weight": 63.0,
+   "Duration": 22.0,
+   "Heart_Rate": 100.0,
+   "Body_Temp": 40.9,
+   "Calories": 128.0
+  },
+  {
+   "Gender": "male",
+   "Age": 32,
+   "Height": 200.0,
+   "Weight": 104.0,
+   "Duration": 10.0,
+   "Heart_Rate": 78.0,
+   "Body_Temp": 39.8,
+   "Calories": 24.0
+  },
+  {
+   "Gender": "female",
+   "Age": 27,
+   "Height": 157.0,
+   "Weight": 54.0,
+   "Duration": 10.0,
+   "Heart_Rate": 92.0,
+   "Body_Temp": 40.2,
+   "Calories": 47.0
+  },
+  {
+   "Gender": "female",
+   "Age": 36,
+   "Height": 173.0,
+   "Weight": 73.0,
+   "Duration": 25.0,
+   "Heart_Rate": 113.0,
+   "Body_Temp": 40.8,
+   "Calories": 171.0
+  },
+  {
+   "Gender": "male",
+   "Age": 58,
+   "Height": 199.0,
+   "Weight": 102.0,
+   "Duration": 15.0,
+   "Heart_Rate": 91.0,
+   "Body_Temp": 40.4,
+   "Calories": 83.0
+  },
+  {
+   "Gender": "male",
+   "Age": 57,
+   "Height": 209.0,
+   "Weight": 120.0,
+   "Duration": 26.0,
+   "Heart_Rate": 105.0,
+   "Body_Temp": 41.0,
+   "Calories": 208.0
+  },
+  {
+   "Gender": "female",
+   "Age": 73,
+   "Height": 165.0,
+   "Weight": 66.0,
+   "Duration": 10.0,
+   "Heart_Rate": 92.0,
+   "Body_Temp": 40.0,
+   "Calories": 53.0
+  },
+  {
+   "Gender": "male",
+   "Age": 24,
+   "Height": 196.0,
+   "Weight": 94.0,
+   "Duration": 22.0,
+   "Heart_Rate": 99.0,
+   "Body_Temp": 40.6,
+   "Calories": 109.0
+  },
+  {
+   "Gender": "male",
+   "Age": 52,
+   "Height": 183.0,
+   "Weight": 87.0,
+   "Duration": 11.0,
+   "Heart_Rate": 90.0,
+   "Body_Temp": 39.7,
+   "Calories": 53.0
+  },
+  {
+   "Gender": "female",
+   "Age": 45,
+   "Height": 177.0,
+   "Weight": 72.0,
+   "Duration": 2.0,
+   "Heart_Rate": 75.0,
+   "Body_Temp": 38.3,
+   "Calories": 6.0
+  },
+  {
+   "Gender": "male",
+   "Age": 60,
+   "Height": 194.0,
+   "Weight": 99.0,
+   "Duration": 22.0,
+   "Heart_Rate": 98.0,
+   "Body_Temp": 40.6,
+   "Calories": 146.0
+  },
+  {
+   "Gender": "male",
+   "Age": 70,
+   "Height": 150.0,
+   "Weight": 59.0,
+   "Duration": 1.0,
+   "Heart_Rate": 80.0,
+   "Body_Temp": 37.9,
+   "Calories": 4.0
+  },
+  {
+   "Gender": "male",
+   "Age": 39,
+   "Height": 202.0,
+   "Weight": 104.0,
+   "Duration": 19.0,
+   "Heart_Rate": 100.0,
+   "Body_Temp": 40.3,
+   "Calories": 115.0
+  },
+  {
+   "Gender": "male",
+   "Age": 49,
+   "Height": 188.0,
+   "Weight": 91.0,
+   "Duration": 16.0,
+   "Heart_Rate": 97.0,
+   "Body_Temp": 40.2,
+   "Calories": 93.0
+  },
+  {
+   "Gender": "female",
+   "Age": 71,
+   "Height": 159.0,
+   "Weight": 59.0,
+   "Duration": 23.0,
+   "Heart_Rate": 103.0,
+   "Body_Temp": 40.6,
+   "Calories": 151.0
+  },
+  {
+   "Gender": "female",
+   "Age": 28,
+   "Height": 154.0,
+   "Weight": 52.0,
+   "Duration": 18.0,
+   "Heart_Rate": 100.0,
+   "Body_Temp": 40.5,
+   "Calories": 101.0
+  },
+  {
+   "Gender": "male",
+   "Age": 65,
+   "Height": 163.0,
+   "Weight": 69.0,
+   "Duration": 10.0,
+   "Heart_Rate": 91.0,
+   "Body_Temp": 39.9,
+   "Calories": 52.0
+  },
+  {
+   "Gender": "male",
+   "Age": 54,
+   "Height": 189.0,
+   "Weight": 89.0,
+   "Duration": 15.0,
+   "Heart_Rate": 99.0,
+   "Body_Temp": 40.2,
+   "Calories": 94.0
+  },
+  {
+   "Gender": "female",
+   "Age": 58,
+   "Height": 170.0,
+   "Weight": 68.0,
+   "Duration": 12.0,
+   "Heart_Rate": 95.0,
+   "Body_Temp": 39.7,
+   "Calories": 64.0
+  },
+  {
+   "Gender": "male",
+   "Age": 30,
+   "Height": 181.0,
+   "Weight": 82.0,
+   "Duration": 19.0,
+   "Heart_Rate": 101.0,
+   "Body_Temp": 40.4,
+   "Calories": 100.0
+  },
+  {
+   "Gender": "male",
+   "Age": 21,
+   "Height": 177.0,
+   "Weight": 77.0,
+   "Duration": 2.0,
+   "Heart_Rate": 87.0,
+   "Body_Temp": 38.8,
+   "Calories": 5.0
+  },
+  {
+   "Gender": "male",
+   "Age": 58,
+   "Height": 182.0,
+   "Weight": 90.0,
+   "Duration": 6.0,
+   "Heart_Rate": 84.0,
+   "Body_Temp": 39.6,
+   "Calories": 25.0
+  },
+  {
+   "Gender": "female",
+   "Age": 66,
+   "Height": 180.0,
+   "Weight": 75.0,
+   "Duration": 4.0,
+   "Heart_Rate": 88.0,
+   "Body_Temp": 38.9,
+   "Calories": 19.0
+  },
+  {
+   "Gender": "male",
+   "Age": 56,
+   "Height": 192.0,
+   "Weight": 101.0,
+   "Duration": 18.0,
+   "Heart_Rate": 96.0,
+   "Body_Temp": 40.3,
+   "Calories": 111.0
+  },
+  {
+   "Gender": "female",
+   "Age": 66,
+   "Height": 171.0,
+   "Weight": 65.0,
+   "Duration": 28.0,
+   "Heart_Rate": 96.0,
+   "Body_Temp": 40.6,
+   "Calories": 158.0
+  },
+  {
+   "Gender": "male",
+   "Age": 40,
+   "Height": 181.0,
+   "Weight": 84.0,
+   "Duration": 17.0,
+   "Heart_Rate": 99.0,
+   "Body_Temp": 40.4,
+   "Calories": 94.0
+  },
+  {
+   "Gender": "male",
+   "Age": 62,
+   "Height": 192.0,
+   "Weight": 89.0,
+   "Duration": 5.0,
+   "Heart_Rate": 85.0,
+   "Body_Temp": 39.1,
+   "Calories": 23.0
+  },
+  {
+   "Gender": "female",
+   "Age": 42,
+   "Height": 145.0,
+   "Weight": 49.0,
+   "Duration": 7.0,
+   "Heart_Rate": 90.0,
+   "Body_Temp": 39.6,
+   "Calories": 34.0
+  },
+  {
+   "Gender": "female",
+   "Age": 54,
+   "Height": 166.0,
+   "Weight": 68.0,
+   "Duration": 12.0,
+   "Heart_Rate": 94.0,
+   "Body_Temp": 40.1,
+   "Calories": 62.0
+  },
+  {
+   "Gender": "male",
+   "Age": 59,
+   "Height": 186.0,
+   "Weight": 87.0,
+   "Duration": 1.0,
+   "Heart_Rate": 78.0,
+   "Body_Temp": 37.7,
+   "Calories": 3.0
+  },
+  {
+   "Gender": "male",
+   "Age": 66,
+   "Height": 183.0,
+   "Weight": 86.0,
+   "Duration": 15.0,
+   "Heart_Rate": 94.0,
+   "Body_Temp": 40.3,
+   "Calories": 91.0
+  },
+  {
+   "Gender": "male",
+   "Age": 38,
+   "Height": 190.0,
+   "Weight": 94.0,
+   "Duration": 13.0,
+   "Heart_Rate": 90.0,
+   "Body_Temp": 40.0,
+   "Calories": 55.0
+  },
+  {
+   "Gender": "female",
+   "Age": 26,
+   "Height": 174.0,
+   "Weight": 73.0,
+   "Duration": 21.0,
+   "Heart_Rate": 104.0,
+   "Body_Temp": 40.8,
+   "Calories": 120.0
+  },
+  {
+   "Gender": "female",
+   "Age": 29,
+   "Height": 164.0,
+   "Weight": 60.0,
+   "Duration": 12.0,
+   "Heart_Rate": 91.0,
+   "Body_Temp": 40.0,
+   "Calories": 54.0
+  },
+  {
+   "Gender": "female",
+   "Age": 32,
+   "Height": 171.0,
+   "Weight": 68.0,
+   "Duration": 26.0,
+   "Heart_Rate": 103.0,
+   "Body_Temp": 40.9,
+   "Calories": 150.0
+  },
+  {
+   "Gender": "female",
+   "Age": 60,
+   "Height": 160.0,
+   "Weight": 61.0,
+   "Duration": 27.0,
+   "Heart_Rate": 109.0,
+   "Body_Temp": 40.5,
+   "Calories": 189.0
+  },
+  {
+   "Gender": "female",
+   "Age": 73,
+   "Height": 167.0,
+   "Weight": 71.0,
+   "Duration": 27.0,
+   "Heart_Rate": 98.0,
+   "Body_Temp": 40.7,
+   "Calories": 160.0
+  },
+  {
+   "Gender": "male",
+   "Age": 28,
+   "Height": 170.0,
+   "Weight": 69.0,
+   "Duration": 2.0,
+   "Heart_Rate": 84.0,
+   "Body_Temp": 38.2,
+   "Calories": 5.0
+  },
+  {
+   "Gender": "female",
+   "Age": 65,
+   "Height": 168.0,
+   "Weight": 62.0,
+   "Duration": 4.0,
+   "Heart_Rate": 84.0,
+   "Body_Temp": 39.1,
+   "Calories": 18.0
+  },
+  {
+   "Gender": "female",
+   "Age": 45,
+   "Height": 177.0,
+   "Weight": 76.0,
+   "Duration": 17.0,
+   "Heart_Rate": 103.0,
+   "Body_Temp": 40.2,
+   "Calories": 100.0
+  },
+  {
+   "Gender": "male",
+   "Age": 47,
+   "Height": 173.0,
+   "Weight": 79.0,
+   "Duration": 28.0,
+   "Heart_Rate": 111.0,
+   "Body_Temp": 40.5,
+   "Calories": 211.0
+  },
+  {
+   "Gender": "male",
+   "Age": 52,
+   "Height": 189.0,
+   "Weight": 85.0,
+   "Duration": 25.0,
+   "Heart_Rate": 105.0,
+   "Body_Temp": 40.6,
+   "Calories": 175.0
+  },
+  {
+   "Gender": "male",
+   "Age": 34,
+   "Height": 178.0,
+   "Weight": 77.0,
+   "Duration": 14.0,
+   "Heart_Rate": 96.0,
+   "Body_Temp": 40.5,
+   "Calories": 65.0
+  },
+  {
+   "Gender": "male",
+   "Age": 45,
+   "Height": 175.0,
+   "Weight": 78.0,
+   "Duration": 26.0,
+   "Heart_Rate": 99.0,
+   "Body_Temp": 40.8,
+   "Calories": 146.0
+  },
+  {
+   "Gender": "female",
+   "Age": 40,
+   "Height": 160.0,
+   "Weight": 70.0,
+   "Duration": 8.0,
+   "Heart_Rate": 88.0,
+   "Body_Temp": 40.0,
+   "Calories": 34.0
+  },
+  {
+   "Gender": "female",
+   "Age": 69,
+   "Height": 179.0,
+   "Weight": 82.0,
+   "Duration": 23.0,
+   "Heart_Rate": 109.0,
+   "Body_Temp": 40.5,
+   "Calories": 158.0
+  }
+ ]
+}

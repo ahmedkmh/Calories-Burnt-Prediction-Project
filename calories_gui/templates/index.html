@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calories Burnt Prediction</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Calories Burnt Prediction</h1>
+  <p>Enter your details and your workout. A model trained on {{ "{:,}".format((rows * 0.8)|int) }} recorded workouts estimates the calories you burned.</p>
+</header>
+
+<main>
+  <form id="form" novalidate>
+    <fieldset class="gender" id="field-Gender">
+      <legend>Gender</legend>
+      <div class="choices">
+        <label><input type="radio" name="Gender" value="female" aria-describedby="error-Gender"><span>Female</span></label>
+        <label><input type="radio" name="Gender" value="male" aria-describedby="error-Gender"><span>Male</span></label>
+      </div>
+      <p class="error" id="error-Gender"></p>
+    </fieldset>
+
+    {% for name, (label, unit, low, high, step) in fields.items() %}
+    <div class="field" id="field-{{ name }}">
+      <label for="{{ name }}">{{ label }}</label>
+      <div class="entry">
+        <input type="number" inputmode="decimal" id="{{ name }}" name="{{ name }}" min="{{ low }}" max="{{ high }}" step="any" aria-describedby="hint-{{ name }} error-{{ name }}">
+        <span class="unit">{{ unit }}</span>
+      </div>
+      <input type="range" class="unset" data-for="{{ name }}" min="{{ seen[name][0] }}" max="{{ seen[name][1] }}" step="{{ step }}" aria-label="{{ label }} slider">
+      <p class="hint" id="hint-{{ name }}">{{ "%g"|format(seen[name][0]) }} to {{ "%g"|format(seen[name][1]) }} {{ unit }} in the data</p>
+      <p class="error" id="error-{{ name }}"></p>
+    </div>
+    {% endfor %}
+
+    <div class="actions">
+      <button type="submit" id="predict">Predict</button>
+      <button type="button" id="example">Fill in a real example</button>
+    </div>
+  </form>
+
+  <section class="result" aria-label="Prediction">
+    <div aria-live="polite">
+      <p class="number"><span id="calories">–</span> <span class="kcal">kcal</span></p>
+      <p id="message">Fill in the form and press Predict.</p>
+      <p id="actual" hidden></p>
+      <ul id="warnings" hidden></ul>
+    </div>
+    <figure>
+      <div class="chart" id="chart" role="img" aria-label="Histogram of calories burned in all workouts in the dataset. Most burned under 150 kcal and the highest is 314 kcal."></div>
+      <div class="axis" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span></div>
+      <figcaption id="caption">Calories burned in the {{ "{:,}".format(rows) }} workouts in the dataset</figcaption>
+    </figure>
+  </section>
+</main>
+
+<section class="models">
+  <h2>Why this model</h2>
+  <p>We trained four models and tuned three of them. The tuned SVR was the most accurate, so this page uses it. On workouts it had never seen, it was off by {{ "%.2f"|format(scores.MAE) }} kcal on average.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th scope="col">Model</th><th scope="col">Average error before tuning</th><th scope="col">Average error after tuning</th><th scope="col">Final R²</th></tr></thead>
+    <tbody>
+    {% for name, before, after, r2 in comparison %}
+    <tr{% if loop.first %} class="best"{% endif %}>
+      <th scope="row">{{ name }}</th>
+      <td><i style="width:{{ (before / largest_error * 60)|round(1) }}%"></i>{{ "%.2f"|format(before) }} kcal</td>
+      <td>{% if after is not none %}<i style="width:{{ (after / largest_error * 60)|round(1) }}%"></i>{{ "%.2f"|format(after) }} kcal{% else %}Not tuned{% endif %}</td>
+      <td>{{ r2 }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<script id="page-data" type="application/json">{{ page_data|tojson }}</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
