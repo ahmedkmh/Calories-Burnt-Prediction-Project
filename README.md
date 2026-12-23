@@ -36,6 +36,8 @@ Scores on the 3,000 test workouts, using the best version of each model:
 |---|---|---|---|
 | **SVR (tuned)** | **0.30** | **0.41** | **0.99996** |
 | XGBoost (tuned) | 0.81 | 1.09 | 0.9997 |
+| LightGBM (tuned) | 0.79 | 1.15 | 0.9997 |
+| Polynomial Regression (degree 2) | 2.25 | 3.03 | 0.9977 |
 | Decision Tree (tuned) | 3.35 | 5.07 | 0.9936 |
 | Linear Regression | 8.45 | 11.49 | 0.9673 |
 
