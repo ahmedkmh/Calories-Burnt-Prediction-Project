@@ -34,6 +34,8 @@ FIELDS = {
 MODEL_COMPARISON = [
     ("SVR", 2.3376, 0.3023, 0.99996),
     ("XGBoost", 2.5749, 0.8059, 0.9997),
+    ("LightGBM", 1.2834, 0.7944, 0.9997),
+    ("Polynomial Regression", 2.2481, None, 0.9977),
     ("Decision Tree", 3.4147, 3.3477, 0.9936),
     ("Linear Regression", 8.4498, None, 0.9673),
 ]

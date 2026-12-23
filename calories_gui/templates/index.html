@@ -60,7 +60,7 @@
 
 <section class="models">
   <h2>Why this model</h2>
-  <p>We trained four models and tuned three of them. The tuned SVR was the most accurate, so this page uses it. On workouts it had never seen, it was off by {{ "%.2f"|format(scores.MAE) }} kcal on average.</p>
+  <p>We trained six models and tuned four of them. The tuned SVR was the most accurate, so this page uses it. On workouts it had never seen, it was off by {{ "%.2f"|format(scores.MAE) }} kcal on average.</p>
   <div class="scroll">
   <table>
     <thead><tr><th scope="col">Model</th><th scope="col">Average error before tuning</th><th scope="col">Average error after tuning</th><th scope="col">Final R²</th></tr></thead>
