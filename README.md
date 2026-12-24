@@ -4,7 +4,7 @@ A machine learning project that predicts how many calories a person burns during
 
 made for the Machine Learning Course at Helwan National University, Faculty of Computers and Information Technology, Fall 2026/2027.
 
-## Contributors
+## Contributors:-
 <!-- readme: contributors -start -->
 <table>
 	<tbody>
