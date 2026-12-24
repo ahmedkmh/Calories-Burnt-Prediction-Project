@@ -35,7 +35,7 @@ made for the Machine Learning course at Helwan National University, Faculty of C
 </table>
 <!-- readme: contributors -end -->
 
-## data
+## Data
 
 `calories.csv` has 15,000 workouts, split into 80% for training and 20% for testing.
 
@@ -67,10 +67,10 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Then open http://127.0.0.1:5000 in your browser..
+Then open http://127.0.0.1:5000 in your browser.
 
 ## Project files
 
 - `calories_prediction_tuned.ipynb`: data cleaning, training, tuning and comparison
 - `calories.csv`: the dataset
-- `calories_gui/`: the website (Flask, HTML, CSS and JavaScript)
+- `calories_gui/`: the website (Flask, HTML, CSS and JavaScript)TML, CSS and JavaScript)
