@@ -54,7 +54,7 @@ made for the Machine Learning Course at Helwan National University, Faculty of C
 `calories.csv` has 15,000 workouts, split into 80% for training and 20% for testing.
 
 - **Inputs:** gender, age, height, weight, workout duration, heart rate and body temperature
-- **Target:** calories burned (kcal)
+- **Target:** calories burned(kcal)
 
 ## Results
 
