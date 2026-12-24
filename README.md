@@ -16,6 +16,20 @@ made for the Machine Learning course at Helwan National University, Faculty of C
                     <sub><b>Ahmed Khalid Mohamed</b></sub>
                 </a>
             </td>
+            <td align="center">
+                <a href="https://github.com/AhmedHatem5">
+                    <img src="https://avatars.githubusercontent.com/u/219888962?v=4" width="100;" alt="AhmedHatem5"/>
+                    <br />
+                    <sub><b>AhmedHatem5</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/nanonady">
+                    <img src="https://avatars.githubusercontent.com/u/209986607?v=4" width="100;" alt="nanonady"/>
+                    <br />
+                    <sub><b>nanonady</b></sub>
+                </a>
+            </td>
 		</tr>
 	<tbody>
 </table>
