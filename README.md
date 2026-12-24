@@ -2,7 +2,7 @@
 
 a machine learning project that predicts how many calories a person burns during a workout. It includes a notebook that trains and compares the models, and a small website for trying the best one.
 
-Made for the Machine Learning course at Helwan National University, Faculty of Computers and Information Technology, Fall 2026/2027.
+made for the Machine Learning course at Helwan National University, Faculty of Computers and Information Technology, Fall 2026/2027.
 
 ## Contributors
 <!-- readme: contributors -start -->
@@ -21,7 +21,7 @@ Made for the Machine Learning course at Helwan National University, Faculty of C
 </table>
 <!-- readme: contributors -end -->
 
-## Data
+## data
 
 `calories.csv` has 15,000 workouts, split into 80% for training and 20% for testing.
 
