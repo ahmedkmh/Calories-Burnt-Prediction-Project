@@ -13,7 +13,7 @@ made for the Machine Learning Course at Helwan National University, Faculty of C
                 <a href="https://github.com/ahmedkmh">
                     <img src="https://avatars.githubusercontent.com/u/121353760?v=4" width="100;" alt="ahmedkmh"/>
                     <br />
-                    <sub><b>Ahmed Khalid Mohamed</b></sub>
+                    <sub><b>AhmedKhalid Mohamed</b></sub>
                 </a>
             </td>
             <td align="center">
