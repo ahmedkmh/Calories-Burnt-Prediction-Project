@@ -1,6 +1,6 @@
 # Calories Burnt Prediction
 
-A machine learning project that predicts how many calories a person burns during a workout. It includes a notebook that trains and compares the models, and a small website for trying the best one.
+a machine learning project that predicts how many calories a person burns during a workout. It includes a notebook that trains and compares the models, and a small website for trying the best one.
 
 Made for the Machine Learning course at Helwan National University, Faculty of Computers and Information Technology, Fall 2026/2027.
 
