@@ -1,139 +1,120 @@
-"""Calories burnt prediction website.
+"""FIREFLOW: calories burnt prediction with the tuned SVR from the notebook.
 
-Start it with:   python app.py
-Then open:       http://127.0.0.1:5000
+Start:  python app.py      then open http://127.0.0.1:5000
 """
 import json
 import math
 from pathlib import Path
 
 import joblib
+import numpy as np
 import pandas as pd
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, request, send_from_directory
 
-MODEL_DIR = Path(__file__).resolve().parent / "model"
+BASE = Path(__file__).resolve().parent
+model = joblib.load(BASE / "model" / "best_model.joblib")
+scaler = joblib.load(BASE / "model" / "scaler.joblib")
+columns = joblib.load(BASE / "model" / "feature_columns.joblib")
+settings = json.loads((BASE / "model" / "settings.json").read_text(encoding="utf-8"))
 
-model = joblib.load(MODEL_DIR / "best_model.joblib")
-scaler = joblib.load(MODEL_DIR / "scaler.joblib")
-columns = joblib.load(MODEL_DIR / "feature_columns.joblib")
-settings = json.loads((MODEL_DIR / "settings.json").read_text(encoding="utf-8"))
+# name used by the page -> column in the dataset
+FIELDS = {"age": "Age", "height": "Height", "weight": "Weight",
+          "duration": "Duration", "hr": "Heart_Rate", "temp": "Body_Temp"}
+NUMERIC = list(FIELDS.values())
 
-NUMERIC = ["Age", "Height", "Weight", "Duration", "Heart_Rate", "Body_Temp"]
-
-# label, unit, lowest and highest value the form accepts, slider step
-FIELDS = {
-    "Age": ("Age", "years", 10, 100, 1),
-    "Height": ("Height", "cm", 100, 250, 1),
-    "Weight": ("Weight", "kg", 25, 250, 1),
-    "Duration": ("Duration", "min", 1, 180, 1),
-    "Heart_Rate": ("Heart rate", "bpm", 40, 220, 1),
-    "Body_Temp": ("Body temperature", "°C", 35, 43, 0.1),
-}
-
-# Test scores from the notebook: (MAE before tuning, MAE after, R2 of the final version)
-MODEL_COMPARISON = [
-    ("SVR", 2.3376, 0.3023, 0.99996),
-    ("XGBoost", 2.5749, 0.8059, 0.9997),
-    ("LightGBM", 1.2834, 0.7944, 0.9997),
-    ("Polynomial Regression", 2.2481, None, 0.9977),
-    ("Decision Tree", 3.4147, 3.3477, 0.9936),
-    ("Linear Regression", 8.4498, None, 0.9673),
+# Average error (MAE, kcal) on the test data, from the notebook: before and after tuning
+COMPARISON = [
+    ["SVR", 2.3376, 0.3023],
+    ["XGBoost", 2.5749, 0.8059],
+    ["LightGBM", 1.2834, 0.7944],
+    ["Polynomial Regression", 2.2481, None],
+    ["Decision Tree", 3.4147, 3.3477],
+    ["Linear Regression", 8.4498, None],
 ]
 
 app = Flask(__name__)
 
 
-def read_input(data):
-    """Check the form. Returns (values, errors)."""
-    values, errors = {}, {}
-    gender = str(data.get("Gender") or "").strip().lower()
-    if gender in ("male", "female"):
-        values["Gender"] = gender
-    else:
-        errors["Gender"] = "Choose male or female."
-
-    for name, (label, unit, low, high, _) in FIELDS.items():
+def read_inputs():
+    """Returns the workout as {column: value}. Raises ValueError if something is wrong."""
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        raise ValueError("Send the workout as JSON.")
+    if data.get("gender") not in ("male", "female"):
+        raise ValueError("gender must be male or female.")
+    workout = {"Gender_male": int(data["gender"] == "male")}
+    for key, col in FIELDS.items():
+        low, high = settings["ranges"][col]
         try:
-            number = float(data.get(name))
+            value = float(data.get(key))
         except (TypeError, ValueError):
-            errors[name] = f"Enter a number in {unit}."
-            continue
-        if not math.isfinite(number) or not low <= number <= high:
-            errors[name] = f"Enter a value from {low} to {high} {unit}."
-        else:
-            values[name] = number
-    return values, errors
+            raise ValueError(f"{key} must be a number.") from None
+        if not math.isfinite(value) or not low <= value <= high:
+            raise ValueError(f"{key} must be from {low:g} to {high:g}.")
+        workout[col] = value
+    return workout
 
 
-def predict(values):
-    """Same steps as the notebook: limit outliers, scale, encode gender, predict."""
-    row = pd.DataFrame([[values[c] for c in NUMERIC]], columns=NUMERIC, dtype=float)
+def predict_many(workouts):
+    """Same steps as the notebook: limit outliers, scale, predict."""
+    df = pd.DataFrame(workouts)
     for col in NUMERIC:
-        row[col] = row[col].clip(*settings["clip_limits"][col])
-    row[NUMERIC] = scaler.transform(row[NUMERIC])
-    row["Gender_male"] = 1 if values["Gender"] == "male" else 0
-    return max(0.0, float(model.predict(row[columns])[0]))
+        df[col] = df[col].astype(float).clip(*settings["clip_limits"][col])
+    df[NUMERIC] = scaler.transform(df[NUMERIC])
+    return np.maximum(model.predict(df[columns]), 0)
 
 
-def find_warnings(values):
-    """Tell the user when the model is guessing outside what it learned from."""
-    warnings = []
-    for name, (label, unit, *_) in FIELDS.items():
-        low, high = settings["seen_range"][name]
-        if low <= values[name] <= high:
-            continue
-        text = f"{label}: the model only learned from {low:g} to {high:g} {unit}."
-        if name == "Duration" and values[name] > high:
-            text += " For longer workouts this estimate is probably too low."
-        warnings.append(text)
-
-    minutes = str(round(values["Duration"]))
-    for name, (low, high) in settings["usual_for_duration"].get(minutes, {}).items():
-        seen_low, seen_high = settings["seen_range"][name]
-        if seen_low <= values[name] <= seen_high and not low <= values[name] <= high:
-            label, unit = FIELDS[name][:2]
-            warnings.append(
-                f"{label}: {values[name]:g} {unit} is unusual for {minutes} min. "
-                f"Workouts that long had {low:g} to {high:g} {unit}."
-            )
-    return warnings
+@app.errorhandler(ValueError)
+def bad_input(error):
+    return jsonify(error=str(error)), 400
 
 
 @app.get("/")
-def home():
-    page_data = {
-        "seen": settings["seen_range"],
-        "usual": settings["usual_for_duration"],
-        "counts": settings["calorie_counts"],
-        "examples": settings["examples"],
-    }
-    return render_template(
-        "index.html",
-        fields=FIELDS,
-        seen=settings["seen_range"],
-        rows=settings["rows"],
-        scores=settings["scores"],
-        comparison=MODEL_COMPARISON,
-        largest_error=max(m[1] for m in MODEL_COMPARISON),
-        page_data=page_data,
+def index():
+    return send_from_directory(BASE / "templates", "index.html")
+
+
+@app.get("/info")
+def info():
+    keys = ["train_rows", "test_rows", "mae", "rmse", "r2", "average_calories",
+            "usual", "importance", "examples"]
+    return jsonify(
+        model=f"{type(model).__name__} (tuned)",
+        ranges={key: settings["ranges"][col] for key, col in FIELDS.items()},
+        comparison=COMPARISON,
+        **{k: settings[k] for k in keys},
     )
 
 
 @app.post("/predict")
-def predict_route():
-    data = request.get_json(silent=True)
-    values, errors = read_input(data if isinstance(data, dict) else {})
-    if errors:
-        return jsonify(errors=errors), 400
-    calories = predict(values)
-    counts = settings["calorie_counts"]
-    below = sum(n for kcal, n in enumerate(counts) if kcal < calories)
+def predict():
+    calories = float(predict_many([read_inputs()])[0])
+    return jsonify(calories=calories, fat=calories / 7.7)  # about 7700 kcal per kg of body fat
+
+
+@app.post("/explore")
+def explore():
+    """What the model predicts when one or two inputs change and the rest stay the same."""
+    workout = read_inputs()
+    ranges = settings["ranges"]
+    minutes = np.linspace(*ranges["Duration"], 30)
+    beats = np.linspace(*ranges["Heart_Rate"], 24)
+    temps = np.linspace(*ranges["Body_Temp"], 45)
+
+    surface = [{**workout, "Duration": m, "Heart_Rate": b} for b in beats for m in minutes]
+    path = [{**workout, "Duration": m} for m in minutes]
+    by_hr = [{**workout, "Heart_Rate": b} for b in beats]
+    by_temp = [{**workout, "Body_Temp": t} for t in temps]
+    z = predict_many(surface + path + by_hr + by_temp + [workout])
+
+    parts = np.split(z, np.cumsum([len(surface), len(path), len(by_hr), len(by_temp)]))
     return jsonify(
-        calories=round(calories, 1),
-        percent_below=round(100 * below / sum(counts)),
-        warnings=find_warnings(values),
+        minutes=minutes.tolist(), beats=beats.tolist(), temps=temps.tolist(),
+        surface=parts[0].reshape(len(beats), len(minutes)).tolist(),
+        path=parts[1].tolist(), by_hr=parts[2].tolist(), by_temp=parts[3].tolist(),
+        calories=float(parts[4][0]),
     )
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000)
+    app.run(host="127.0.0.1", port=5000, debug=False)

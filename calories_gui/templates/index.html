@@ -1,84 +1,247 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calories Burnt Prediction</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIREFLOW Fitness Analyzer</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="/static/plotly.min.js"></script>
+<script src="/static/confetti.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(/static/inter.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0714;color:#f5f5f5;font-family:Inter,"Segoe UI",system-ui,sans-serif;display:flex}
+aside{width:295px;flex:none;height:100vh;position:sticky;top:0;overflow-y:auto;background:#150f26;border-right:1px solid #2e2350;padding:22px}
+main{flex:1;min-width:0;padding:28px 36px}
+h1{margin:0;font-size:2.3rem;font-weight:800}
+h1 span{background:linear-gradient(90deg,#8b5cf6,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.15rem}h3{font-size:1rem;margin:18px 0 6px}
+.muted{color:#8b909c}
+.grid{display:grid;grid-template-columns:280px 1fr;gap:36px;margin-top:24px}
+.grid>*{min-width:0}
+.card{background:linear-gradient(160deg,#1a1033,#0b0714);border:2px solid #8b5cf6;border-radius:10px;padding:16px;margin-bottom:10px;box-shadow:0 0 14px #8b5cf655}
+.card b{display:block;font-size:2rem;margin-top:6px}
+.pill{display:inline-block;border:2px solid #a78bfa;border-radius:99px;padding:5px 12px;margin-bottom:20px;color:#4ade80;background:rgba(74,222,128,.12);font-size:.85rem}
+label.radio{margin-right:16px;cursor:pointer}
+input[type=radio]{accent-color:#c084fc}
+.sl{margin:18px 0}
+.sl .top{display:flex;justify-content:space-between;font-size:.9rem}
+.track{position:relative;padding-top:22px}
+output{position:absolute;top:2px;transform:translateX(-50%);color:#b79dff;font-size:.8rem;font-weight:600;pointer-events:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:5px;margin:4px 0;background:linear-gradient(90deg,#8b5cf6 var(--p),#33264f var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#8b5cf6;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#8b5cf6}
+.ends{display:flex;justify-content:space-between;font-size:.75rem;color:#8b909c}
+button{font:inherit;color:#fff;background:#1a1230;border:1px solid #4c3a7a;border-radius:8px;padding:10px;width:100%;cursor:pointer;transition:.2s}
+button:hover{border-color:#8b5cf6;box-shadow:0 0 14px #8b5cf6aa}
+details{border:1px solid #3b2d66;border-radius:8px;padding:10px;margin-top:14px;font-size:.88rem}
+summary{cursor:pointer}ul{padding-left:18px;line-height:1.6}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#8b5cf6,#e879f9);z-index:9}
+.tabs{display:flex;gap:24px;border-bottom:1px solid #2e2350;margin-top:18px}
+.tabs button{width:auto;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;box-shadow:none}
+.tabs button.on{color:#c084fc;border-bottom-color:#c084fc}
+.plot{width:100%;height:480px}
+.two{display:grid;grid-template-columns:220px 1fr;gap:20px}.two>*{min-width:0}
+[hidden]{display:none!important}
+.pill.warn{color:#fcd34d;border-color:#fcd34d;background:rgba(252,211,77,.12)}
+.card+.pill{margin-bottom:20px}.pills{margin-bottom:10px}.pills .pill{margin:0 0 8px}
+.pill{border-radius:16px}
+#go{background:#6d3fe0;border-color:#8b5cf6;font-weight:600;margin-bottom:8px}
+.note{font-size:.85rem;margin:8px 0 0;max-width:70ch}
+#surf{height:560px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:10px}
+:focus-visible{outline:2px solid #e879f9;outline-offset:2px}
+@media(max-width:1000px){.grid,.two{grid-template-columns:1fr}}
+@media(max-width:700px){body{display:block}aside{width:100%;height:auto;position:static}main{padding:18px}h1{font-size:1.7rem}#surf{height:400px}.plot{height:380px}}
+</style>
 </head>
 <body>
-<header>
-  <h1>Calories Burnt Prediction</h1>
-  <p>Enter your details and your workout. A model trained on {{ "{:,}".format((rows * 0.8)|int) }} recorded workouts estimates the calories you burned.</p>
-</header>
-
+<div id="bar"></div>
+<aside>
+  <h2>⚙️ Your Workout</h2>
+  <fieldset><legend>Gender</legend>
+  <label class="radio"><input type="radio" name="gender" value="male" checked> ♂ Male</label>
+  <label class="radio"><input type="radio" name="gender" value="female"> ♀ Female</label>
+  </fieldset>
+  <div id="sliders"></div>
+  <button id="go">⚡ Analyze Workout</button>
+  <button id="example">🎲 Try a Real Workout</button>
+  <details open><summary>🧠 Training Tips</summary>
+    <ul><li id="zone">Target zone: …</li><li id="water">Hydration: …</li></ul>
+    <p class="muted">General fitness rules of thumb. They don't come from the model.</p>
+  </details>
+  <details><summary>🛠 Model Details</summary>
+    <p>Model: <span id="model"></span><br>Trained on: <span id="trained"></span> workouts<br>Tested on: <span id="tested"></span> workouts</p>
+  </details>
+</aside>
 <main>
-  <form id="form" novalidate>
-    <fieldset class="gender" id="field-Gender">
-      <legend>Gender</legend>
-      <div class="choices">
-        <label><input type="radio" name="Gender" value="female" aria-describedby="error-Gender"><span>Female</span></label>
-        <label><input type="radio" name="Gender" value="male" aria-describedby="error-Gender"><span>Male</span></label>
+  <h1>🔥 <span>FIREFLOW Fitness Analyzer</span></h1>
+  <div class="muted">Calories burnt prediction with machine learning</div>
+  <div class="grid">
+    <section>
+      <h2>📊 Live Metrics</h2>
+      <div class="card" aria-live="polite">🔥 Calories Burned<b id="kcal">…</b></div>
+      <div class="pills">
+        <div class="pill" id="real" hidden></div>
+        <div class="pill" id="fatPill" hidden>≈ <span id="fat"></span> g of body fat</div>
       </div>
-      <p class="error" id="error-Gender"></p>
-    </fieldset>
-
-    {% for name, (label, unit, low, high, step) in fields.items() %}
-    <div class="field" id="field-{{ name }}">
-      <label for="{{ name }}">{{ label }}</label>
-      <div class="entry">
-        <input type="number" inputmode="decimal" id="{{ name }}" name="{{ name }}" min="{{ low }}" max="{{ high }}" step="any" aria-describedby="hint-{{ name }} error-{{ name }}">
-        <span class="unit">{{ unit }}</span>
+      <div class="card">💓 Heart Rate<b id="bpm"></b></div>
+      <div class="pill" id="hrUsual" hidden></div>
+      <div class="card">🌡 Body Temperature<b id="deg"></b></div>
+      <div class="pill" id="tempUsual" hidden></div>
+    </section>
+    <section>
+      <h2>🧪 Explore the Model</h2>
+      <fieldset><legend class="muted"><small>View</small></legend>
+      <label class="radio"><input type="radio" name="mode" value="gym" checked> 3D Map</label>
+      <label class="radio"><input type="radio" name="mode" value="lab"> What If</label>
+      <label class="radio"><input type="radio" name="mode" value="ai"> Model Insights</label>
+      </fieldset>
+      <div id="gym">
+        <div id="surf" class="plot"></div>
+        <p class="note muted">Predicted calories for every mix of duration and heart rate, with your other values kept the same. The blue line follows your heart rate, and the marker is your workout.</p>
       </div>
-      <input type="range" class="unset" data-for="{{ name }}" min="{{ seen[name][0] }}" max="{{ seen[name][1] }}" step="{{ step }}" aria-label="{{ label }} slider">
-      <p class="hint" id="hint-{{ name }}">{{ "%g"|format(seen[name][0]) }} to {{ "%g"|format(seen[name][1]) }} {{ unit }} in the data</p>
-      <p class="error" id="error-{{ name }}"></p>
-    </div>
-    {% endfor %}
-
-    <div class="actions">
-      <button type="submit" id="predict">Predict</button>
-      <button type="button" id="example">Fill in a real example</button>
-    </div>
-  </form>
-
-  <section class="result" aria-label="Prediction">
-    <div aria-live="polite">
-      <p class="number"><span id="calories">–</span> <span class="kcal">kcal</span></p>
-      <p id="message">Fill in the form and press Predict.</p>
-      <p id="actual" hidden></p>
-      <ul id="warnings" hidden></ul>
-    </div>
-    <figure>
-      <div class="chart" id="chart" role="img" aria-label="Histogram of calories burned in all workouts in the dataset. Most burned under 150 kcal and the highest is 314 kcal."></div>
-      <div class="axis" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span></div>
-      <figcaption id="caption">Calories burned in the {{ "{:,}".format(rows) }} workouts in the dataset</figcaption>
-    </figure>
-  </section>
-</main>
-
-<section class="models">
-  <h2>Why this model</h2>
-  <p>We trained six models and tuned four of them. The tuned SVR was the most accurate, so this page uses it. On workouts it had never seen, it was off by {{ "%.2f"|format(scores.MAE) }} kcal on average.</p>
-  <div class="scroll">
-  <table>
-    <thead><tr><th scope="col">Model</th><th scope="col">Average error before tuning</th><th scope="col">Average error after tuning</th><th scope="col">Final R²</th></tr></thead>
-    <tbody>
-    {% for name, before, after, r2 in comparison %}
-    <tr{% if loop.first %} class="best"{% endif %}>
-      <th scope="row">{{ name }}</th>
-      <td><i style="width:{{ (before / largest_error * 60)|round(1) }}%"></i>{{ "%.2f"|format(before) }} kcal</td>
-      <td>{% if after is not none %}<i style="width:{{ (after / largest_error * 60)|round(1) }}%"></i>{{ "%.2f"|format(after) }} kcal{% else %}Not tuned{% endif %}</td>
-      <td>{{ r2 }}</td>
-    </tr>
-    {% endfor %}
-    </tbody>
-  </table>
+      <div id="lab" hidden>
+        <div class="tabs"><button data-t="pulse" class="on">Heart Rate</button><button data-t="heat">Body Temperature</button><button data-t="energy">Calorie Gauge</button></div>
+        <div id="pulse"><h3>What if your heart rate were different?</h3><div id="pulseP" class="plot"></div></div>
+        <div id="heat" hidden><h3>What if your body temperature were different?</h3><div id="heatP" class="plot"></div></div>
+        <div id="energy" hidden><h3>Your workout compared with the dataset</h3><div id="gaugeP" class="plot"></div><p class="note muted">The pink line is the average workout in the dataset, <span id="avg"></span> kcal.</p></div>
+        <p class="note muted" id="bandNote">The shaded area is the usual range for your workout length. Outside it the model had little data to learn from.</p>
+      </div>
+      <div id="ai" hidden>
+        <h3>📊 Test Results</h3>
+        <div class="two">
+          <div><div class="card">Average Error<b id="mae"></b></div><div class="card">R² Score<b id="r2"></b></div></div>
+          <div><h3>Average error of our six models</h3><div id="compP" class="plot"></div></div>
+        </div>
+        <h3>Which inputs matter most</h3>
+        <div id="impP" class="plot" style="height:340px"></div>
+        <p class="note muted">How much the average error grows when the values of one input are shuffled, measured on the test workouts.</p>
+      </div>
+    </section>
   </div>
-</section>
+</main>
+<script>
+const $=id=>document.getElementById(id), cfg={responsive:true,displaylogo:false,displayModeBar:false};
+const base=extra=>({paper_bgcolor:'#0b0714',plot_bgcolor:'#0b0714',font:{color:'#ddd',family:'Inter, Segoe UI, sans-serif'},margin:{l:60,r:20,t:20,b:50},...extra});
+// key, label, min, max, start value, step (min and max are the range of the dataset)
+const defs=[['age','Age',20,79,25,1],['height','Height (cm)',123,222,175,1],['weight','Weight (kg)',36,132,70,1],['duration','Duration (min)',1,30,20,1],['hr','Heart Rate (bpm)',67,128,100,1],['temp','Body Temp (°C)',37.1,41.5,40.3,.1]];
+const f=(k,x)=>k=='temp'?(+x).toFixed(1):x;
+$('sliders').innerHTML=defs.map(([k,n,a,b,v,s])=>`<div class="sl"><div class="top"><label for="${k}">${n}</label></div><div class="track"><output id="${k}O" for="${k}"></output><input type="range" id="${k}" min="${a}" max="${b}" step="${s}" value="${v}"></div><div class="ends"><span>${f(k,a)}</span><span>${f(k,b)}</span></div></div>`).join('');
+const val=k=>+$(k).value;
+const data=()=>({gender:document.querySelector('[name=gender]:checked').value,...Object.fromEntries(defs.map(d=>[d[0],val(d[0])]))});
+const shown=id=>$(id).offsetParent!==null;
+let info,calories=null,ex=null,measured=null,seq=0,timer;
 
-<script id="page-data" type="application/json">{{ page_data|tojson }}</script>
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+// ---------- values that need no prediction ----------
+function usualPill(id,value,col,unit){
+  const range=info&&info.usual[val('duration')];
+  $(id).hidden=!range;if(!range)return;
+  const [lo,hi]=range[col],ok=value>=lo&&value<=hi;
+  $(id).classList.toggle('warn',!ok);
+  $(id).textContent=ok?`✓ Usual for ${val('duration')} min`:`⚠ Unusual for ${val('duration')} min. The data has ${lo} to ${hi} ${unit}, so expect a rougher estimate.`;
+}
+function local(){
+  defs.forEach(([k,,a,b])=>{const e=$(k),p=(e.value-a)/(b-a)*100,o=$(k+'O');e.style.setProperty('--p',p+'%');o.textContent=f(k,e.value);o.style.left=`calc(${p}% + ${8-p*.16}px)`});
+  $('bpm').textContent=val('hr')+' BPM';
+  $('deg').textContent=val('temp').toFixed(1)+' °C';
+  usualPill('hrUsual',val('hr'),'Heart_Rate','bpm');
+  usualPill('tempUsual',val('temp'),'Body_Temp','°C');
+  const mx=220-val('age');
+  $('zone').textContent=`Target zone at age ${val('age')}: ${Math.round(mx*.6)} to ${Math.round(mx*.85)} BPM`;
+  $('water').textContent=`Hydration: about ${val('duration')*15} ml for ${val('duration')} min`;
+}
+
+// ---------- charts ----------
+const axis=(t,extra)=>({title:{text:t},gridcolor:'#241a40',zerolinecolor:'#3b2a63',...extra});
+function draw3d(){
+  if(!ex||!shown('surf'))return;
+  const ax=t=>({title:{text:t},gridcolor:'#3b2a63',zerolinecolor:'#5b3fa0',backgroundcolor:'#0b0714',showspikes:false});
+  const hr=ex.input.hr,lift=ex.path.map(v=>v+2);
+  Plotly.react('surf',[
+    {type:'surface',x:ex.minutes,y:ex.beats,z:ex.surface,cmin:0,cmax:300,colorscale:[[0,'#1a0633'],[.25,'#3b0764'],[.5,'#7c3aed'],[.75,'#e879f9'],[1,'#fdf4ff']],colorbar:{thickness:14,len:.7,title:{text:'kcal'}},
+     lighting:{ambient:.75,diffuse:.7,specular:.2,roughness:.6},hovertemplate:'%{x:.0f} min, %{y:.0f} bpm<br>%{z:.0f} kcal<extra></extra>'},
+    {type:'scatter3d',mode:'lines',x:ex.minutes,y:ex.minutes.map(()=>hr),z:lift,line:{color:'#00f5ff',width:6},hoverinfo:'skip',showlegend:false},
+    {type:'scatter3d',mode:'markers+text',x:[ex.input.duration],y:[hr],z:[ex.calories+4],text:['You'],textposition:'top center',textfont:{color:'#fff',size:15},marker:{color:'#00f5ff',size:7,line:{color:'#fff',width:2}},showlegend:false,hovertemplate:`Your workout: ${ex.calories.toFixed(1)} kcal<extra></extra>`}],
+    base({margin:{l:0,r:0,t:0,b:0},uirevision:'keep',scene:{uirevision:'keep',xaxis:ax('Duration (min)'),yaxis:ax('Heart rate (bpm)'),zaxis:{...ax('Calories'),range:[0,320]},aspectratio:{x:1.1,y:1.1,z:.75},camera:{eye:{x:-1.45,y:-1.45,z:.8},center:{x:0,y:0,z:-.12}}}}),cfg);
+}
+function curve(id,xs,ys,key,col,label,color){
+  if(!ex||!shown(id))return;
+  const range=info&&info.usual[ex.input.duration],shapes=range?[{type:'rect',xref:'x',yref:'paper',x0:range[col][0],x1:range[col][1],y0:0,y1:1,fillcolor:'#8b5cf6',opacity:.16,line:{width:0},layer:'below'}]:[];
+  Plotly.react(id,[{x:xs,y:ys,mode:'lines',line:{color,width:3.5},hovertemplate:'%{x:.1f}: %{y:.0f} kcal<extra></extra>'},
+    {x:[ex.input[key]],y:[ex.calories],mode:'markers+text',text:['You'],textposition:'top center',textfont:{size:15,color:'#fff'},marker:{color:'#00f5ff',size:13,line:{color:'#fff',width:2}},hovertemplate:`${ex.calories.toFixed(1)} kcal<extra></extra>`}],
+    base({showlegend:false,shapes,xaxis:axis(label),yaxis:axis('Predicted calories (kcal)',{range:[0,Math.max(...ys)*1.2]})}),cfg);
+}
+const pulse=()=>ex&&curve('pulseP',ex.beats,ex.by_hr,'hr','Heart_Rate','Heart rate (bpm)','#e879f9');
+const heat=()=>ex&&curve('heatP',ex.temps,ex.by_temp,'temp','Body_Temp','Body temperature (°C)','#e879f9');
+function gauge(){
+  if(calories===null||!info||!shown('gaugeP'))return;
+  const avg=info.average_calories;
+  Plotly.react('gaugeP',[{type:'indicator',mode:'gauge+number+delta',value:calories,number:{suffix:' kcal',valueformat:'.1f'},
+    delta:{reference:avg,valueformat:'.0f',suffix:' vs average',increasing:{color:'#4ade80'},decreasing:{color:'#fcd34d'}},
+    gauge:{axis:{range:[0,320]},bar:{color:'#8b5cf6',thickness:.6},bgcolor:'#1a1230',borderwidth:0,threshold:{line:{color:'#e879f9',width:5},thickness:.9,value:avg}}}],base({margin:{l:40,r:40,t:40,b:20}}),cfg);
+}
+function insights(){
+  if(!info||!shown('ai'))return;
+  const c=[...info.comparison].reverse(),bar=(i,name,color)=>({type:'bar',orientation:'h',name,y:c.map(r=>r[0]),x:c.map(r=>r[i]),text:c.map(r=>r[i]===null?'':r[i].toFixed(2)),textposition:'outside',cliponaxis:false,marker:{color},hovertemplate:'%{y}: %{x:.2f} kcal<extra>'+name+'</extra>'});
+  Plotly.react('compP',[bar(2,'After tuning','#e879f9'),bar(1,'Before tuning','#6d4bc4')],base({barmode:'group',bargap:.3,legend:{orientation:'h',y:1.1,traceorder:'reversed'},margin:{l:10,r:40,t:30,b:50},xaxis:axis('Average error (kcal), lower is better'),yaxis:{automargin:true,ticksuffix:' '}}),cfg);
+  const names={Gender_male:'Gender',Heart_Rate:'Heart rate',Body_Temp:'Body temperature'},m=Object.entries(info.importance).sort((a,b)=>a[1]-b[1]);
+  Plotly.react('impP',[{type:'bar',orientation:'h',y:m.map(r=>names[r[0]]||r[0]),x:m.map(r=>r[1]),text:m.map(r=>'+'+r[1].toFixed(1)),textposition:'outside',cliponaxis:false,marker:{color:'#8b5cf6'},hovertemplate:'%{y}: +%{x:.1f} kcal<extra></extra>'}],base({margin:{l:10,r:50,t:10,b:50},xaxis:axis('Extra average error (kcal)'),yaxis:{automargin:true,ticksuffix:' '}}),cfg);
+}
+function render(){requestAnimationFrame(()=>{draw3d();pulse();heat();gauge();insights();document.querySelectorAll('.js-plotly-plot').forEach(p=>{if(p.offsetParent)Plotly.Plots.resize(p)})})}
+
+// ---------- server ----------
+async function post(url,body){
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json();if(!r.ok)throw Error(j.error||'The server had a problem');return j;
+}
+async function loadInfo(){
+  if(info)return;
+  const r=await fetch('/info');if(!r.ok)throw Error('The server had a problem');info=await r.json();
+  $('model').textContent=info.model;$('trained').textContent=info.train_rows.toLocaleString('en');$('tested').textContent=info.test_rows.toLocaleString('en');
+  $('mae').textContent=info.mae.toFixed(2)+' kcal';$('r2').textContent=info.r2.toFixed(5);$('avg').textContent=info.average_calories.toFixed(0);
+  local();
+}
+async function predict(){
+  clearTimeout(timer);
+  const id=++seq,input=data();let r,e;
+  try{
+    await loadInfo();
+    [r,e]=await Promise.all([post('/predict',input),post('/explore',input)]);
+  }catch(err){
+    if(id==seq){calories=null;$('kcal').textContent=err instanceof TypeError?'Server offline':err.message;$('fatPill').hidden=$('real').hidden=true}
+    return false;
+  }
+  if(id!=seq)return false;
+  calories=r.calories;ex={...e,input};
+  $('kcal').textContent=calories.toFixed(1)+' kcal';
+  $('fat').textContent=r.fat.toFixed(1);$('fatPill').hidden=false;
+  $('real').hidden=measured===null;if(measured!==null)$('real').textContent=`Measured value: ${measured} kcal`;
+  render();
+  return true;
+}
+function update(){measured=null;$('real').hidden=true;local();clearTimeout(timer);timer=setTimeout(predict,120)}
+document.querySelectorAll('aside input').forEach(e=>e.addEventListener('input',update));
+
+// ---------- buttons ----------
+document.querySelectorAll('[name=mode]').forEach(r=>r.onchange=()=>{['gym','lab','ai'].forEach(i=>$(i).hidden=i!=r.value);render()});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-t]').forEach(x=>{x.classList.toggle('on',x==b);$(x.dataset.t).hidden=x!=b});$('bandNote').hidden=b.dataset.t=='energy';render()});
+$('go').onclick=async()=>{
+  const bar=$('bar');bar.style.transition='none';bar.style.width='0';bar.offsetWidth;bar.style.transition='width .7s';bar.style.width='80%';
+  const ok=await predict();
+  bar.style.width='100%';setTimeout(()=>{bar.style.transition='none';bar.style.width='0'},900);
+  if(ok)confetti({particleCount:180,spread:100,origin:{y:.7},disableForReducedMotion:true});
+};
+let last=-1;
+$('example').onclick=async()=>{
+  try{await loadInfo()}catch{predict();return}
+  let i;do i=Math.floor(Math.random()*info.examples.length);while(i==last);last=i;
+  const w=info.examples[i],cols={age:'Age',height:'Height',weight:'Weight',duration:'Duration',hr:'Heart_Rate',temp:'Body_Temp'};
+  document.querySelector(`[name=gender][value=${w.Gender}]`).checked=true;
+  Object.entries(cols).forEach(([k,c])=>$(k).value=w[c]);
+  measured=w.Calories;local();predict();
+};
+local();predict();
+</script>
 </body>
 </html>
