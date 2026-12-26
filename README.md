@@ -24,6 +24,13 @@ made for the Machine Learning Course at Helwan National University, Faculty of C
                 </a>
             </td>
             <td align="center">
+                <a href="https://github.com/01093447208mmmm-cloud">
+                    <img src="https://avatars.githubusercontent.com/u/282688269?v=4" width="100;" alt="01093447208mmmm-cloud"/>
+                    <br />
+                    <sub><b>01093447208mmmm-cloud</b></sub>
+                </a>
+            </td>
+            <td align="center">
                 <a href="https://github.com/abohmedpc1">
                     <img src="https://avatars.githubusercontent.com/u/225380390?v=4" width="100;" alt="abohmedpc1"/>
                     <br />
@@ -37,6 +44,15 @@ made for the Machine Learning Course at Helwan National University, Faculty of C
                     <sub><b>Ahmed Ibrahim</b></sub>
                 </a>
             </td>
+            <td align="center">
+                <a href="https://github.com/ahmed12312345-netizen">
+                    <img src="https://avatars.githubusercontent.com/u/179490831?v=4" width="100;" alt="ahmed12312345-netizen"/>
+                    <br />
+                    <sub><b>Ahmed Safina</b></sub>
+                </a>
+            </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/nanonady">
                     <img src="https://avatars.githubusercontent.com/u/209986607?v=4" width="100;" alt="nanonady"/>
